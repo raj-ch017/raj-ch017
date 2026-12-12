@@ -1,0 +1,47 @@
+name: Pixel Studio
+
+# Redraws the pixel-art images every 3 hours (weather, commits, stats) and
+# publishes them to the `output` branch, so main's history stays clean.
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pixel-studio/**", ".github/workflows/pixel-studio.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pixel-studio
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Draw the images
+        env:
+          # Optional: add a classic token with the read:user scope as the STUDIO_TOKEN
+          # secret to count private contributions too. Without it, public data is used.
+          GH_TOKEN: ${{ secrets.STUDIO_TOKEN || secrets.GITHUB_TOKEN }}
+        run: python pixel-studio/generate.py --out dist
+
+      - name: Publish to the output branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Pixel Studio images $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
