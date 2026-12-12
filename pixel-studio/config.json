@@ -1,0 +1,50 @@
+{
+  "username": "raj-ch017",
+  "name": "Rajdeep Chakraborty",
+  "location": { "label": "Rome", "lat": 41.89, "lon": 12.49, "timezone": "Europe/Rome" },
+
+  "about": {
+    "lines": [
+      ["name", "Rajdeep Chakraborty"],
+      ["role", "Scientific trainee @ EMBL Rome"],
+      ["from", "Mechanical engineering"],
+      ["into", "Computational psychiatry, neurotech"],
+      ["now", "POMDP models of decisions"]
+    ],
+    "journey": ["MECH ENG", "NEUROMATCH", "IISc", "EMBL ROME"]
+  },
+
+  "projects": [
+    "automated-mice-assay",
+    "nma-project",
+    "python-case-studies",
+    "computational-thinking-with-python"
+  ],
+
+  "headers": {
+    "research": { "title": "Research interests", "icon": "brain" },
+    "work":     { "title": "Current work",       "icon": "mouse" },
+    "projects": { "title": "Projects",           "icon": "disk" },
+    "toolkit":  { "title": "Toolkit",            "icon": "chest" },
+    "experience": { "title": "Other experience", "icon": "book" },
+    "activity": { "title": "Activity log",       "icon": "flame" },
+    "contact":  { "title": "Contact",            "icon": "mail" }
+  },
+
+  "toolkit": [
+    { "label": "Python",        "icon": "code" },
+    { "label": "MATLAB",        "icon": "code" },
+    { "label": "DeepLabCut",    "icon": "eye" },
+    { "label": "ImageJ",        "icon": "scope" },
+    { "label": "POMDP",         "icon": "graph" },
+    { "label": "Stats / Prism", "icon": "graph" },
+    { "label": "Micro-controllers", "icon": "chip" },
+    { "label": "HPC / SLURM",   "icon": "server" },
+    { "label": "Git",           "icon": "branch" },
+    { "label": "Shell",         "icon": "term" }
+  ],
+
+  "languages": { "top": 6, "exclude": ["HTML", "CSS", "TeX", "SCSS"] },
+  "commit_repos": 8,
+  "monitor_commits": 6
+}
